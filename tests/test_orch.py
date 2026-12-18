@@ -45,7 +45,7 @@ class Economy(unittest.TestCase):
                                     ("review", "reviewer", "high"),
                                     ("test", "test-writer", "t3:default"),
                                     ("research", "project-explorer", "t3:default")]:
-            a = plan("--work", work)
+            a = plan("--work", work, "--capabilities", str(SKILL/"references/bima.example.json"))
             self.assertEqual((a["mode"], a["max_calls"], a["max_parallel"]), ("hemat", 1, 1))
             self.assertFalse(a["paid_fallback"])
             self.assertEqual(a["target"], {"driverKind": "opencode", "providerInstanceId": "opencode",
@@ -53,6 +53,34 @@ class Economy(unittest.TestCase):
             self.assertEqual(a["prompt_file"], f"roles/{role}.md")
             self.assertEqual((SKILL/a["prompt_file"]).read_bytes(), orch.source(role))
             self.assertTrue(orch.source(role, section=a["section"]))
+
+    def test_portable_defaults(self):
+        for work, tier in zip(("research", "implement", "test", "review"),
+                              ("low", "medium", "medium", "high")):
+            result = plan("--work", work)
+            self.assertEqual(result["requested_effort"], tier)
+            self.assertFalse(result["dispatch"])
+            self.assertNotIn("target", result)
+
+    def test_host_selection(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"host.json"
+            def choose(models, *args, enabled=True):
+                path.write_text(json.dumps(dict(delegation=enabled, models=models)), encoding="utf8")
+                return plan("--capabilities", str(path), *args)
+
+            one = dict(provider="local", model="small", cost="approved", available=True,
+                       option="model_reasoning_effort", levels={"medium": "medium", "high": "high"})
+            free = dict(one, provider="other", model="fast", cost="free", levels={"medium": None})
+            self.assertEqual(choose([one], "--work", "review")["target"]["options"],
+                             {"model_reasoning_effort": "high"})
+            self.assertEqual(choose([one, free])["target"],
+                             dict(provider="other", model="fast", options={}))
+            for result in (choose([one], enabled=False), choose([one], "--effort", "xhigh"),
+                           choose([dict(one, cost="unknown")]), choose([dict(one, available=False)]),
+                           choose([free, one], "--free-unavailable"), choose([free], "--work", "small")):
+                self.assertFalse(result["dispatch"])
+                self.assertNotIn("target", result)
 
     def test_technical_critic_uses_document_prompt(self):
         for args in (("--entry", "critic"), ("--review-document",)):

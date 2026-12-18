@@ -1,0 +1,14 @@
+{
+  "delegation": true,
+  "models": [
+    {
+      "driverKind": "opencode",
+      "provider": "opencode",
+      "model": "opencode/hy4-flash-free",
+      "available": true,
+      "cost": "free",
+      "option": "variant",
+      "levels": {"low": "t3:default", "medium": "t3:default", "high": "high"}
+    }
+  ]
+}

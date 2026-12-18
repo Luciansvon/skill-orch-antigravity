@@ -78,8 +78,50 @@ def route(a):
     return "swe-team"
 
 
+def select_worker(path, effort):
+    """Use a host-supplied snapshot, never infer availability from a model name."""
+    if not path:
+        return {"dispatch": False, "reason": "check_host"}
+    host = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(host, dict) or host.get("delegation") is not True:
+        return {"dispatch": False, "reason": "direct"}
+    models = host.get("models", [])
+    if not isinstance(models, list):
+        raise ValueError("models must be an array")
+    choices = []
+    for model in models:
+        if not isinstance(model, dict) or model.get("available") is not True:
+            continue
+        cost = model.get("cost")
+        if cost not in ("free", "approved"):
+            continue
+        provider, name = model.get("provider"), model.get("model")
+        if not all(isinstance(s, str) and s.strip() for s in (provider, name)):
+            continue
+        levels = model.get("levels")
+        if not isinstance(levels, dict) or effort not in levels:
+            continue
+        value = levels[effort]
+        options = {}
+        if value is not None:
+            option = model.get("option")
+            if not all(isinstance(s, str) and s.strip() for s in (option, value)):
+                continue
+            options[option] = value
+        if model.get("driverKind"):
+            target = dict(driverKind=model["driverKind"], providerInstanceId=provider,
+                          model=name, options=options)
+        else:
+            target = dict(provider=provider, model=name, options=options)
+        choices.append((cost, target))
+    if not choices:
+        return {"dispatch": False, "reason": "no_eligible_model"}
+    cost, target = min(choices, key=lambda item: item[0] != "free")
+    return {"target": target, "cost": cost}
+
+
 def economy(a, key):
-    """Suggest only the next free worker. The host owns calls and remaining budget."""
+    """Suggest one worker. The host owns calls and remaining budget."""
     if a.work == "small":
         return {"route": key, "mode": "hemat", "dispatch": False, "max_calls": 0,
                 "reason": "direct"}
@@ -102,10 +144,11 @@ def economy(a, key):
     if work == "review" and key in ("document", "critic"):
         role, section = "document-worker", "Document Input Contract"
     read_entry(role)
+    effort = a.effort or {"research": "low", "implement": "medium",
+                          "test": "medium", "review": "high"}[work]
     result.update(role=kind, prompt_file=f"roles/{role}.md", section=section,
-                  target={"driverKind": "opencode", "providerInstanceId": "opencode",
-                          "model": "opencode/hy4-flash-free",
-                          "options": {"variant": "high" if kind == "review" else "t3:default"}})
+                  requested_effort=effort)
+    result.update(select_worker(a.capabilities, effort))
     return result
 
 
@@ -127,8 +170,8 @@ def plan(a):
         raise ValueError("--used must be non-negative")
     if a.mode == "hemat":
         return economy(a, key)
-    if a.used or a.work or a.independent:
-        raise ValueError("--used, --independent and --work apply to hemat only")
+    if a.used or a.work or a.independent or a.capabilities or a.effort:
+        raise ValueError("Worker selection and call budgets apply to hemat only")
     if a.free_unavailable:
         return {"route": key, "mode": a.mode, "dispatch": False, "reason": "free_unavailable"}
     role = {"mathematics": "sentinel", "pipeline": "conductor"}.get(key, key)
@@ -191,7 +234,10 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     seq = sub.add_parser("plan", help="Supply observed signals, not guesses. No dispatch.")
     seq.add_argument("--mode", choices=["hemat", "full"], default="hemat",
-                     help="Default: one free subagent. Full: original team topology on explicit request.")
+                     help="Default: one eligible worker. Full: explicit team topology.")
+    seq.add_argument("--capabilities", type=Path, help="Verified host snapshot, cheapest first")
+    seq.add_argument("--effort", choices=["low", "medium", "high", "xhigh"],
+                     help="Override the requested reasoning tier for this step")
     seq.add_argument("--work", choices=["small", "implement", "research", "test", "review"],
                      help="Use small for a direct answer or a small local change.")
     seq.add_argument("--independent", action="store_true", help="Reserve one extra independent check")

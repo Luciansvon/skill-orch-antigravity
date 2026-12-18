@@ -1,0 +1,28 @@
+test_bounded_free_target (test_orch.Economy.test_bounded_free_target) ... ok
+test_host_selection (test_orch.Economy.test_host_selection) ... ok
+test_independent_check_is_one_fresh_tester (test_orch.Economy.test_independent_check_is_one_fresh_tester) ... ok
+test_no_agent_for_small_tasks (test_orch.Economy.test_no_agent_for_small_tasks) ... ok
+test_no_implicit_fanout (test_orch.Economy.test_no_implicit_fanout) ... ok
+test_portable_defaults (test_orch.Economy.test_portable_defaults) ... ok
+test_quota_and_attempt_limit_stop_without_upgrade (test_orch.Economy.test_quota_and_attempt_limit_stop_without_upgrade) ... ok
+test_technical_critic_uses_document_prompt (test_orch.Economy.test_technical_critic_uses_document_prompt) ... ok
+test_against_local_binary (test_orch.Fidelity.test_against_local_binary) ... ok
+test_document_boundary_and_fixed_prefixes (test_orch.Fidelity.test_document_boundary_and_fixed_prefixes) ... ok
+test_edits_used_without_repack_and_original_drift_reported (test_orch.Fidelity.test_edits_used_without_repack_and_original_drift_reported) ... ok
+test_exact_wrapper (test_orch.Fidelity.test_exact_wrapper) ... ok
+test_loose_prompts_match_original_metadata (test_orch.Fidelity.test_loose_prompts_match_original_metadata) ... ok
+test_section_lookup_and_internal_links (test_orch.Fidelity.test_section_lookup_and_internal_links) ... ok
+test_critic_and_document_are_different (test_orch.Routing.test_critic_and_document_are_different) ... ok
+test_external_mutations (test_orch.Routing.test_external_mutations) ... ok
+test_gate_shards (test_orch.Routing.test_gate_shards) ... ok
+test_invalid_plans (test_orch.Routing.test_invalid_plans) ... ok
+test_pipeline_fork_join_and_loop (test_orch.Routing.test_pipeline_fork_join_and_loop) ... ok
+test_project_sentinel_precedence (test_orch.Routing.test_project_sentinel_precedence) ... ok
+test_sampling_reproducible_and_distinct_within_node (test_orch.Routing.test_sampling_reproducible_and_distinct_within_node) ... ok
+test_swarm_capacity_excludes_support (test_orch.Routing.test_swarm_capacity_excludes_support) ... ok
+test_worker_persists_multiline_goal_as_data (test_orch.Routing.test_worker_persists_multiline_goal_as_data) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 18.711s
+
+OK

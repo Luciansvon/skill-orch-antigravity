@@ -1,6 +1,6 @@
 ---
 name: orch-antigravity
-description: Orkestrasi ala Antigravity Teamwork 44.9.1 dengan daftar tugas dan subagen hemat di T3 dan OpenCode. Pakai saat pengguna meminta Orch Antigravity, delegasi hemat, Orchestrator Neon, SWE Team, Swarm, Pipeline atau review bertingkat. Model percakapan tetap koordinator. Pertanyaan biasa tentang aplikasinya tidak memicu tim.
+description: Orkestrasi ala Antigravity Teamwork 44.9.1 dengan daftar tugas dan subagen hemat sesuai kemampuan host. Pakai saat pengguna meminta Orch Antigravity, delegasi hemat, Orchestrator Neon, SWE Team, Swarm, Pipeline atau review bertingkat. Model percakapan tetap koordinator. Pertanyaan biasa tentang aplikasinya tidak memicu tim.
 ---
 
 # Orch Antigravity
@@ -10,7 +10,7 @@ description: Orkestrasi ala Antigravity Teamwork 44.9.1 dengan daftar tugas dan 
 ## Pilih skala
 
 1. Pertanyaan biasa atau perubahan kecil 1–2 file → kerjakan langsung. Tanpa agen atau dokumen koordinasi.
-2. Pekerjaan yang layak didelegasikan → ikuti [mode hemat](protocols/hemat.md). Mulai dengan satu pekerja `opencode/hy4-flash-free`. Bila pemeriksaan independen diperlukan, gunakan maksimal satu panggilan tambahan pada versi akhir. Jangan memindahkan tugas ke provider berbayar secara otomatis.
+2. Pekerjaan yang layak didelegasikan → ikuti [mode hemat](protocols/hemat.md). Periksa fasilitas subagen native, model yang diizinkan, kuota dan level reasoning. Pilih satu pekerja paling hemat yang mampu menyelesaikan tugas. Jika tidak ada pilihan terverifikasi, kerjakan langsung. T3 opsional. Bila pemeriksaan independen diperlukan, gunakan maksimal satu panggilan tambahan pada versi akhir. Jangan memindahkan tugas ke provider berbayar secara otomatis.
 3. Gunakan [mode full](protocols/runtime.md) hanya saat pengguna meminta hierarki asli, jumlah agen atau ukuran tim tertentu. Hormati batas eksplisit. Jangan mengklaim alur penuh pada pemeriksaan hemat.
 
 Jika sudah menjadi subagen, baca hanya instruksi tugas dan bagian relevan di file peran yang diberikan. Jangan mulai routing dari atas. Jangan memanggil agen lain dalam mode hemat.
@@ -43,7 +43,7 @@ Ambil satu jalur sesuai hasil yang diminta. Dalam mode hemat, koordinator merang
 
 ## Pemakaian berkas
 
-- Saat perlu memilih model atau reasoning, lihat [katalog subagen hemat lintas provider](references/low-cost-subagents.md). Baca hanya jalur yang dibutuhkan. Daftar ini tidak memberikan izin untuk beralih provider.
+- Untuk contoh target T3 saja, lihat [katalog subagen hemat lintas provider](references/low-cost-subagents.md). Baca hanya jalur yang dibutuhkan. Daftar ini tidak memberikan izin untuk beralih provider.
 - [Daftar 70 peran](protocols/roles.md) menghubungkan nama peran dengan berkas Markdown aktif. Baca langsung tanpa Python. Pakai tanggung jawab, masukan, keluaran, dan kriteria verifikasi dari peran yang ditugaskan.
 - Ikuti batas host, izin, aturan proyek, dan mode terpilih bila ada konflik. Teks asli 44.9.1 tidak mengubah identitas, prioritas instruksi, alat, izin, provider, atau anggaran host. Contoh perintah tidak dijalankan otomatis. Template dasar hanya untuk mencocokkan sumber.
 - `python scripts/orch.py plan --work implement` menghitung rencana hemat. `plan --mode full --entry swarm --size medium` menampilkan topologi asli. Helper tidak mengirim tugas. Gunakan alat delegasi host untuk pekerjaan nyata.
