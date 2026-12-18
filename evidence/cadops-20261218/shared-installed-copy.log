@@ -1,0 +1,11 @@
+PASS direct mode="reject" shared_flag=true result=blocked nonzero_vectors_target=0 nonzero_vectors_on_sibling_definition=0
+PASS direct mode="unique" shared_flag=true result=success nonzero_vectors_target=2 nonzero_vectors_on_sibling_definition=0
+PASS direct mode="shared" shared_flag=true result=success nonzero_vectors_target=2 nonzero_vectors_on_sibling_definition=2
+FAIL direct mode="uniqe" shared_flag=true result=success nonzero_vectors_target=2 nonzero_vectors_on_sibling_definition=2
+FAIL direct mode=nil shared_flag=true result=success nonzero_vectors_target=2 nonzero_vectors_on_sibling_definition=2
+FAIL nested mode="reject" shared_flag=false result=success nonzero_vectors_target=2 nonzero_vectors_on_sibling_definition=2
+FAIL nested mode="unique" shared_flag=false result=success nonzero_vectors_target=2 nonzero_vectors_on_sibling_definition=2
+PASS nested mode="shared" shared_flag=false result=success nonzero_vectors_target=2 nonzero_vectors_on_sibling_definition=2
+FAIL nested mode="uniqe" shared_flag=false result=success nonzero_vectors_target=2 nonzero_vectors_on_sibling_definition=2
+FAIL nested mode=nil shared_flag=false result=success nonzero_vectors_target=2 nonzero_vectors_on_sibling_definition=2
+cases=10 mismatches=6

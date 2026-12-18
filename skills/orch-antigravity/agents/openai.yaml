@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orch Antigravity"
+  short_description: "Atur subagen hemat dan periksa hasilnya"
+  default_prompt: "Gunakan $orch-antigravity dalam mode hemat untuk tugas ini. Utamakan pekerja gratis dan verifikasi hasilnya."

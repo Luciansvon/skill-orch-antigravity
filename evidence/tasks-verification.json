@@ -1,0 +1,59 @@
+{
+  "checked": "2026-12-18T08:35:36.678804+07:00",
+  "files_per_copy": 97,
+  "copies": [
+    "C:\\Users\\shint\\Projects\\skill-orch-antigravity\\skills\\orch-antigravity",
+    "C:\\Users\\shint\\.agents\\skills\\orch-antigravity",
+    "C:\\Users\\shint\\.config\\opencode\\skills\\orch-antigravity",
+    "C:\\Users\\shint\\Projects\\skill-orch-antigravity\\dist\\orch-antigravity.zip"
+  ],
+  "skill_sha256": "09fef5b918ebf86384f63b4399fd17706265468d7ecfd4bffb82cfd8b804a2cc",
+  "archive_sha256": "6ebb37f99d560fcaf65ec9682385d502eb3ef7d33801a19e9d4662ca022b7393",
+  "validation": [
+    "Skill is valid!",
+    "Skill is valid!",
+    "Skill is valid!"
+  ],
+  "snapshot": "84 matching entries",
+  "opencode_version": "opencode v2.6.0",
+  "todowrite_rules": {
+    "Build": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      }
+    ],
+    "Plan": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      }
+    ]
+  },
+  "opencode_running": [
+    {
+      "path": "C:\\Users\\shint\\.config\\opencode\\skills\\orch-antigravity\\SKILL.md",
+      "current": true
+    }
+  ],
+  "codex_reload": [
+    {
+      "path": "C:\\Users\\shint\\.agents\\skills\\orch-antigravity\\SKILL.md",
+      "enabled": true,
+      "current": true
+    }
+  ],
+  "opencode_standalone_home": [],
+  "opencode_standalone_workspace": {
+    "matches": [],
+    "total_skills": 0
+  },
+  "tests": {
+    "suite": "tests/test_orch.py",
+    "passed": 21,
+    "log": "tasks-tests.log"
+  },
+  "scope": "Static skill instructions, file equality, Codex discovery and OpenCode active service discovery. No model or subagent run. Private OpenCode --standalone returned zero skills in both directories."
+}

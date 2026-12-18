@@ -1,0 +1,15 @@
+C:\Users\shint\.agents\skills\orch-antigravity
+python scripts/orch.py plan --work review --free-unavailable
+{
+  "route": "swe-team",
+  "mode": "hemat",
+  "execution": "plan only",
+  "max_calls": 1,
+  "remaining": 1,
+  "max_parallel": 1,
+  "paid_fallback": false,
+  "dispatch": false,
+  "reason": "free_unavailable"
+}
+
+exit=0

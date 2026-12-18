@@ -1,0 +1,258 @@
+﻿{
+  "schema_version": "1",
+  "mode": "commit",
+  "repository": "C:/Users/shint/Projects/sket-plugin-mcp/Plugin-MCP-Sket",
+  "commit": "eb1fb36",
+  "background": "fix: harden CadOps, EcoDraft, and StressTest workflows\n\n- CadOps: remove internal partition faces in Clean, harden Forma/CLI capture, fix face index mapping and panel refresh\n- EcoDraft: guard raster allocation, fix perspective measurement, expand export path, refine UI and tests\n- StressTest: animation-first joint failure visuals, ignorable joints, clickable joint markers, and docs",
+  "total_files": 37,
+  "reviewable_count": 17,
+  "excluded_count": 20,
+  "total_insertions": 714,
+  "total_deletions": 123,
+  "reviewable_files": [
+    {
+      "path": "plugins/cadops/native/cadops_kernel/Cargo.toml",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "plugins/cadops/native/cadops_kernel/src/lib.rs",
+      "status": "modified",
+      "insertions": 11,
+      "deletions": 1
+    },
+    {
+      "path": "plugins/cadops/src/cadops_studio/api.rb",
+      "status": "modified",
+      "insertions": 4,
+      "deletions": 4
+    },
+    {
+      "path": "plugins/cadops/src/cadops_studio/config/constants.rb",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "plugins/cadops/src/cadops_studio/core/forma_bridge.rb",
+      "status": "modified",
+      "insertions": 7,
+      "deletions": 2
+    },
+    {
+      "path": "plugins/cadops/src/cadops_studio/core/geometry_writer.rb",
+      "status": "modified",
+      "insertions": 9,
+      "deletions": 9
+    },
+    {
+      "path": "plugins/cadops/src/cadops_studio/core/mesh_sanitizer.rb",
+      "status": "modified",
+      "insertions": 24,
+      "deletions": 2
+    },
+    {
+      "path": "plugins/cadops/src/cadops_studio/ecosystem_bridge.rb",
+      "status": "modified",
+      "insertions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "plugins/cadops/src/cadops_studio/ui/dialog_controller.rb",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "plugins/cadops/src/cadops_studio/ui/web/app.js",
+      "status": "modified",
+      "insertions": 15,
+      "deletions": 1
+    },
+    {
+      "path": "plugins/cadops/src/cadops_studio/ui/web/style.css",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "plugins/cadops/tests/panel_smoke.py",
+      "status": "modified",
+      "insertions": 14,
+      "deletions": 2
+    },
+    {
+      "path": "plugins/cadops/tests/test_boolean_kernel.rb",
+      "status": "modified",
+      "insertions": 9,
+      "deletions": 6
+    },
+    {
+      "path": "plugins/cadops/tests/test_core.rb",
+      "status": "modified",
+      "insertions": 19,
+      "deletions": 0
+    },
+    {
+      "path": "plugins/cadops/tests/test_extension.rb",
+      "status": "modified",
+      "insertions": 24,
+      "deletions": 1
+    },
+    {
+      "path": "plugins/cadops/tests/test_mesh_partition_cleanup.rb",
+      "status": "added",
+      "insertions": 104,
+      "deletions": 0
+    },
+    {
+      "path": "plugins/cadops/tests/test_refresh_debounce.rb",
+      "status": "modified",
+      "insertions": 18,
+      "deletions": 12
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "plugins/cadops/README.md",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "plugins/cadops/docs/VERIFICATION.md",
+      "status": "modified",
+      "insertions": 13,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "plugins/ecodraft/native/backend/src/raster.rs",
+      "status": "modified",
+      "insertions": 19,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/ecodraft/native/backend/src/scene3d.rs",
+      "status": "modified",
+      "insertions": 35,
+      "deletions": 2,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/ecodraft/src/ecodraft/store.rb",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/ecodraft/src/ecodraft/ui/document.js",
+      "status": "modified",
+      "insertions": 22,
+      "deletions": 14,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/ecodraft/src/ecodraft/ui/geometry.js",
+      "status": "modified",
+      "insertions": 8,
+      "deletions": 2,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/ecodraft/src/ecodraft/ui/suggestions.js",
+      "status": "modified",
+      "insertions": 5,
+      "deletions": 2,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/ecodraft/tests/sketchup/native_smoke.rb",
+      "status": "modified",
+      "insertions": 12,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/ecodraft/tests/test_store.rb",
+      "status": "modified",
+      "insertions": 6,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/stress-test/INCIDENTS.md",
+      "status": "modified",
+      "insertions": 33,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/stress-test/README.md",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/stress-test/docs/ROADMAP.md",
+      "status": "modified",
+      "insertions": 1,
+      "deletions": 1,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/stress-test/docs/keputusan-mesin-hitung.md",
+      "status": "modified",
+      "insertions": 2,
+      "deletions": 2,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/stress-test/src/luciansvon_stress_test/panel_dialog.rb",
+      "status": "modified",
+      "insertions": 66,
+      "deletions": 17,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/stress-test/src/luciansvon_stress_test/ui/studio.css",
+      "status": "modified",
+      "insertions": 6,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/stress-test/src/luciansvon_stress_test/ui/studio.js",
+      "status": "modified",
+      "insertions": 40,
+      "deletions": 15,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/stress-test/src/luciansvon_stress_test/ui/viewport3d.js",
+      "status": "modified",
+      "insertions": 70,
+      "deletions": 10,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/stress-test/tests/panel_smoke.py",
+      "status": "modified",
+      "insertions": 25,
+      "deletions": 13,
+      "exclude_reason": "user_exclude"
+    },
+    {
+      "path": "plugins/stress-test/tests/test_stress_core.rb",
+      "status": "modified",
+      "insertions": 80,
+      "deletions": 0,
+      "exclude_reason": "user_exclude"
+    }
+  ]
+}

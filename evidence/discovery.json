@@ -1,0 +1,27 @@
+{
+  "checked": "2026-12-17T17:16:56.557335+00:00",
+  "codex": "codex-cli 0.178.0",
+  "method": "skills/list",
+  "forceReload": true,
+  "cwd": "C:\\Users\\shint\\Projects\\skill-orch-antigravity",
+  "matches": [
+    {
+      "name": "orch-antigravity",
+      "scope": "user",
+      "enabled": true,
+      "path": "C:\\Users\\shint\\.agents\\skills\\orch-antigravity\\SKILL.md",
+      "interface": {
+        "displayName": "Orch Antigravity",
+        "shortDescription": "Atur subagen hemat dan periksa hasilnya",
+        "iconSmall": null,
+        "iconLarge": null,
+        "iconSmallUrl": null,
+        "iconLargeUrl": null,
+        "brandColor": null,
+        "defaultPrompt": "Gunakan $orch-antigravity dalam mode hemat untuk tugas ini. Utamakan pekerja gratis dan verifikasi hasilnya."
+      }
+    }
+  ],
+  "same_files_as_package": 97,
+  "package_sha256": "2da00c157d650a05d9fe1235d2df9e01f4fb4910d01759905322df65ac4a3577"
+}

@@ -1,0 +1,13 @@
+C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133
+ruby tests/ruby/commands_test.rb
+Run options: --seed 31490
+
+# Running:
+
+................
+
+Finished in 0.233312s, 68.5778 runs/s, 522.9054 assertions/s.
+
+16 runs, 122 assertions, 0 failures, 0 errors, 0 skips
+
+exit=0

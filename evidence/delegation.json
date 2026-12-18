@@ -1,0 +1,17 @@
+{
+  "test": "Independent trial with roles/test-writer.md, Test Enhancement",
+  "requested": {
+    "driverKind": "opencode",
+    "providerInstanceId": "opencode",
+    "model": "opencode/hy4-flash-free",
+    "options": {
+      "variant": "t3:default"
+    }
+  },
+  "attempts": 1,
+  "completed": 0,
+  "status": "blocked",
+  "observed_error": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+  "automatic_paid_fallback": false,
+  "provider_cost_measured": false
+}

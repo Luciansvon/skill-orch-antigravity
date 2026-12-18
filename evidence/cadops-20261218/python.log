@@ -1,0 +1,16 @@
+C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops
+python -m unittest discover -s tests -v
+test_build_rbz_contains_all_verified_members_and_worker (test_installer.InstallerAndPackagingTest.test_build_rbz_contains_all_verified_members_and_worker) ...     Finished `release` profile [optimized] target(s) in 0.11s
+ok
+test_failed_loader_replacement_restores_complete_old_package (test_installer.InstallerAndPackagingTest.test_failed_loader_replacement_restores_complete_old_package) ... ok
+test_installed_package_enables_ruby_boolean_kernel (test_installer.InstallerAndPackagingTest.test_installed_package_enables_ruby_boolean_kernel) ...     Finished `release` profile [optimized] target(s) in 0.10s
+ok
+test_check_fails_when_missing_or_digest_mismatched (test_setup_forma.SetupFormaTest.test_check_fails_when_missing_or_digest_mismatched) ... ok
+test_check_passes_when_valid_install_present (test_setup_forma.SetupFormaTest.test_check_passes_when_valid_install_present) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.858s
+
+OK
+
+exit=0

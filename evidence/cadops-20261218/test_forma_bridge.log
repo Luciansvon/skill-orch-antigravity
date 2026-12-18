@@ -1,0 +1,13 @@
+C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops
+ruby C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops\tests\test_forma_bridge.rb --seed 4217
+Run options: --seed 4217
+
+# Running:
+
+.....
+
+Finished in 1.425187s, 3.5083 runs/s, 63.8513 assertions/s.
+
+5 runs, 91 assertions, 0 failures, 0 errors, 0 skips
+
+exit=0

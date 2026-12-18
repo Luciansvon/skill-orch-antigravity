@@ -1,0 +1,1 @@
+Pure orchestrator. Dispatches tasks to specialists, monitors progress, and synthesizes results. Does not write code directly.

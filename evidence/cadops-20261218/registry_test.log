@@ -1,0 +1,13 @@
+C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133
+ruby tests/ruby/registry_test.rb
+Run options: --seed 46738
+
+# Running:
+
+...
+
+Finished in 3.004255s, 0.9986 runs/s, 6.3244 assertions/s.
+
+3 runs, 19 assertions, 0 failures, 0 errors, 0 skips
+
+exit=0

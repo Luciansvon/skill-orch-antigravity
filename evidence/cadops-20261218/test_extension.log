@@ -1,0 +1,13 @@
+C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops
+ruby C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops\tests\test_extension.rb --seed 4217
+Run options: --seed 4217
+
+# Running:
+
+......
+
+Finished in 0.654956s, 9.1609 runs/s, 396.9734 assertions/s.
+
+6 runs, 260 assertions, 0 failures, 0 errors, 0 skips
+
+exit=0

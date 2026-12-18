@@ -1,0 +1,38 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261218064159
+Username: BIMA\shint
+RunAs User: BIMA\shint
+Configuration Name: 
+Machine: BIMA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$w=(Get-Location).Path; $root="$HOME\Projects\sket-plugin-mcp\Plugin-MCP-Sket"; $c="$root\plugins\cadops"; $o="$w\evidence\cadops-20261218"; $sk="$HOME\.agents\skills"; $orch="$sk\orch-antigravity"; $env:PYTHONUTF8=1; $env:PYTHONDONTWRITEBYTECODE=1; $ErrorActionPreference="Stop"; Start-Transcript -Path "$o\skill-install.log" | Out-Null
+$dest="$HOME\.config\opencode\skills\orch-antigravity"; $backup="$HOME\.config\opencode\backups\orch-antigravity-before-20261218"; $source="$w\skills\orch-antigravity"; $stage="$HOME\.config\opencode\orch-stage-20261218"
+function Confirm-OrchFiles($targetFolder){$files=Get-ChildItem $source -Recurse -File; if ($files.Count -ne 97) {throw 'source count'};foreach($file in $files){$rel=$file.FullName.Substring($source.Length+1); if((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath (Join-Path $targetFolder $rel)).Hash){throw "mismatch $rel"}}; "$targetFolder matched 97/97"}
+if ((Test-Path $backup) -or (Test-Path $stage) -or (Get-Item $dest).FullName -ne 'C:\Users\shint\.config\opencode\skills\orch-antigravity' -or (Get-Item $dest).LinkType){throw 'precondition'}
+Copy-Item -LiteralPath $source -Destination $stage -Recurse
+Confirm-OrchFiles $stage
+New-Item -ItemType Directory -Force (Split-Path $backup) | Out-Null
+Move-Item -LiteralPath $dest -Destination $backup
+try {Move-Item -LiteralPath $stage -Destination $dest} catch {Move-Item -LiteralPath $backup -Destination $dest;throw}
+"Backup $backup"; Confirm-OrchFiles $dest; python "$dest\scripts\orch.py" verify; python "$dest\scripts\orch.py" plan --work review --free-unavailable
+Stop-Transcript | Out-Null
+Process ID: 42396
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+C:\Users\shint\.config\opencode\orch-stage-20261218 matched 97/97
+Backup C:\Users\shint\.config\opencode\backups\orch-antigravity-before-20261218
+C:\Users\shint\.config\opencode\skills\orch-antigravity matched 97/97
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261218064202
+**********************

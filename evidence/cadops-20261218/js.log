@@ -1,0 +1,4 @@
+C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops
+node --check src/cadops_studio/ui/web/app.js
+
+exit=0

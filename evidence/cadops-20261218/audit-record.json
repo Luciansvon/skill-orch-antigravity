@@ -1,0 +1,196 @@
+{
+  "schema_version": "2.0",
+  "audit_id": "cadops-20261218",
+  "mode": "deep",
+  "execution_topology": "real_swarm",
+  "auditor_count": 2,
+  "auditors": [
+    {
+      "id": "lead",
+      "expertise": "Bridge, validasi input, transaksi, paket dan reproduksi"
+    },
+    {
+      "id": "sonnet",
+      "expertise": "Geometri, transformasi dan Undo",
+      "model": "claude-sonnet-5-5-medium"
+    }
+  ],
+  "object": {
+    "version": "CadOps Studio 0.3.0 @ 21bd03bd885d9a4c4af0884e15fc92738184e9c5",
+    "repo": "C:/Users/shint/Projects/sket-plugin-mcp/Plugin-MCP-Sket",
+    "installed_copy": "SketchUp 2027, 0.3.0, 8/45 source files differ",
+    "archive_used": false
+  },
+  "coverage_ledger": [
+    {
+      "area": "Skill verification 21 tests and file identity",
+      "status": "completed"
+    },
+    {
+      "area": "CadOps Ruby 34 tests, Python 5, Rust 4, panel and RBZ temporary install",
+      "status": "completed"
+    },
+    {
+      "area": "Thicken selected faces, Deform direct and nested with Ruby stubs",
+      "status": "completed"
+    },
+    {
+      "area": "Other engines and panel interaction paths",
+      "status": "partial"
+    },
+    {
+      "area": "Shared dev_check --offline, StressTest avc1 error twice",
+      "status": "blocked"
+    },
+    {
+      "area": "SketchUp native and MCP end to end, edit context",
+      "status": "not_checked"
+    }
+  ],
+  "budget": {
+    "exhausted": false,
+    "delegations_this_run": 1,
+    "weekly_usage": null,
+    "executed_model": "claude-sonnet-5-5-medium"
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "object_version": "CadOps Studio 0.3.0 @ 21bd03bd885d9a4c4af0884e15fc92738184e9c5",
+      "location": "plugins/cadops/src/cadops_studio/engines/thicken_engine.rb:150-163, api.rb:370-383",
+      "finding_type": "current_issue",
+      "claim": "Thicken pada Face lepas di bawah 2,032 mm hanya memperbesar instance sementara. Koordinat definisi dan tebal tetap asli lalu diperkecil 100 kali.",
+      "impact": "Ukuran dan lokasi yang dikirim saat membuat instance salah dengan pesan sukses.",
+      "likelihood": "medium",
+      "severity": "P1",
+      "provisional": false,
+      "confidence": "high",
+      "evidence": [
+        {
+          "auditor_id": "sonnet",
+          "source": "engines/thicken_engine.rb:150-163, api.rb:370-383",
+          "provenance": "static_analysis",
+          "method": "Quality Review",
+          "conditions": "Face tanpa container",
+          "observation": "scale_factor diterapkan ke instance sementara saja, lalu down_tr ke hasil",
+          "result": "Prediksi skala 0,01"
+        },
+        {
+          "auditor_id": "lead",
+          "source": "probe_thicken.rb, thicken-1.log, thicken-2.log, thicken-3.log, thicken-installed-copy.log",
+          "observation": "24/48 salah. Contoh 100 × 100 × 1 mm menjadi 1 × 1 × 0,01 mm, x awal 50 menjadi 0,5 mm.",
+          "method": "Ruby + SketchUp stub",
+          "conditions": "Synthetic fixture, 3 runs on source, 1 on installed copy",
+          "result": "red",
+          "provenance": "runtime_test"
+        }
+      ],
+      "verification_method": "Offline Ruby probe at host API boundary",
+      "observed_result": "24/48 salah. Contoh 100 × 100 × 1 mm menjadi 1 × 1 × 0,01 mm, x awal 50 menjadi 0,5 mm.",
+      "status": "confirmed",
+      "source_auditors": [
+        "sonnet",
+        "lead"
+      ],
+      "independent_discoveries": 1,
+      "counterevidence": [
+        "24 kontrol dari 2,032 mm sampai 18 mm benar, arah out, in dan center, API dan handler."
+      ],
+      "recommendation": "Skalakan koordinat dan tebal bersama, lalu kembalikan sekali. Semua 48 kombinasi harus mempertahankan ukuran serta posisi, termasuk 2,031 dan 2,032 mm. Uji lagi batas toleransi native.",
+      "limitations": [
+        "Mengukur input add_instance sebelum explode. Bentuk akhir dan batas toleransi native belum diuji."
+      ]
+    },
+    {
+      "id": "F-002",
+      "object_version": "CadOps Studio 0.3.0 @ 21bd03bd885d9a4c4af0884e15fc92738184e9c5",
+      "location": "plugins/cadops/src/cadops_studio/core/instance_resolver.rb:151-155, engines/deform_engine.rb:89-130",
+      "finding_type": "current_issue",
+      "claim": "Dua kabinet memakai satu definisi dan satu panel anak. Pemeriksaan hanya menghitung instance panel langsung. Deform dengan reject dan unique tetap menulis ke definisi yang dipakai kabinet kedua.",
+      "impact": "Perubahan panel dalam satu kabinet dapat mengubah kabinet lainnya.",
+      "likelihood": "medium",
+      "severity": "P1",
+      "provisional": false,
+      "confidence": "high",
+      "evidence": [
+        {
+          "auditor_id": "lead",
+          "source": "probe_shared.rb, shared-1.log, shared-2.log, shared-3.log, shared-installed-copy.log",
+          "observation": "Dua vektor bukan nol ditujukan ke definisi yang sama di kedua jalur nested, baik reject maupun unique.",
+          "method": "Ruby + SketchUp stub",
+          "conditions": "Synthetic fixture, 3 runs on source, 1 on installed copy",
+          "result": "red",
+          "provenance": "runtime_test"
+        }
+      ],
+      "verification_method": "Offline Ruby probe at host API boundary",
+      "observed_result": "Dua vektor bukan nol ditujukan ke definisi yang sama di kedua jalur nested, baik reject maupun unique.",
+      "status": "confirmed",
+      "source_auditors": [
+        "lead"
+      ],
+      "independent_discoveries": 1,
+      "counterevidence": [
+        "Pada dua komponen langsung, reject memblokir dan unique memisahkan definisi. shared memang harus mengizinkan keduanya."
+      ],
+      "recommendation": "Periksa setiap induk sepanjang path. Tolak sebelum mutasi bila ada induk bersama sampai pemisahan dari luar ke dalam dan pemetaan ulang target tersedia. Uji reject tanpa tulis dan unique tanpa perubahan di kabinet kedua.",
+      "limitations": [
+        "Probe mencatat penerima transform_by_vectors. Belum mengukur hasil di viewport atau lewat server MCP."
+      ]
+    },
+    {
+      "id": "F-003",
+      "object_version": "CadOps Studio 0.3.0 @ 21bd03bd885d9a4c4af0884e15fc92738184e9c5",
+      "location": "plugins/cadops/src/cadops_studio/ecosystem_bridge.rb:359-372, engines/deform_engine.rb:89-130",
+      "finding_type": "current_issue",
+      "claim": "Handler Deform menerima component_mode salah ketik atau null. Karena tidak cocok dengan reject maupun unique, operasi berjalan seperti shared.",
+      "impact": "Kedua salinan langsung bisa terpengaruh tanpa pilihan shared eksplisit.",
+      "likelihood": "low",
+      "severity": "P2",
+      "provisional": false,
+      "confidence": "high",
+      "evidence": [
+        {
+          "auditor_id": "lead",
+          "source": "probe_shared.rb, shared-1.log, shared-2.log, shared-3.log, shared-installed-copy.log",
+          "observation": "Pada dua instance langsung, uniqe dan nil mendapat respons sukses dan dua vektor ke definisi bersama.",
+          "method": "Ruby + SketchUp stub",
+          "conditions": "Synthetic fixture, 3 runs on source, 1 on installed copy",
+          "result": "red",
+          "provenance": "runtime_test"
+        }
+      ],
+      "verification_method": "Offline Ruby probe at host API boundary",
+      "observed_result": "Pada dua instance langsung, uniqe dan nil mendapat respons sukses dan dua vektor ke definisi bersama.",
+      "status": "confirmed",
+      "source_auditors": [
+        "lead"
+      ],
+      "independent_discoveries": 1,
+      "counterevidence": [
+        "Nilai reject yang valid memblokir. Opsi yang dihilangkan mendapat default reject. Uji tidak membuktikan panel biasa mengirim nilai salah."
+      ],
+      "recommendation": "Validasi VALID_COMPONENT_MODES sebelum transaksi dan metadata. Semua nilai di luar daftar harus ditolak dan jumlah vektor nol. Pertahankan shared yang sah.",
+      "limitations": [
+        "Terbukti pada handler Ruby. Validasi sebelum sampai ke handler di transport lain belum diuji."
+      ]
+    }
+  ],
+  "moderator": {
+    "decision": "3 confirmed local defects. Same result from installed copy. No plugin edits.",
+    "rejected": [
+      "Semua ketebalan gagal. Kontrol mulai 2,032 mm benar.",
+      "Unique selalu gagal. Dua komponen langsung terpisah dengan benar."
+    ],
+    "unresolved": [
+      "Dugaan transformasi ganda saat edit di dalam komponen memerlukan uji SketchUp terpisah. Tidak dihitung sebagai bug."
+    ],
+    "stop_reason": "Pengujian offline selesai. Uji native memerlukan sesi model uji tersendiri."
+  },
+  "limitations": [
+    "Tes memakai stub Ruby dan Edge tanpa SketchUp aktif. Tidak menguji transport MCP, hasil explode native, atau Undo di aplikasi.",
+    "dev_check berhenti saat ekspor video StressTest. Tidak ada klaim lulus menyeluruh atau hasil CI DEV-INFRA.",
+    "Audit terarah. Tidak mencakup setiap kombinasi alat."
+  ],
+  "status": "partial"
+}

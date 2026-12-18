@@ -1,0 +1,5 @@
+C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops
+ruby -c tests/sketchup/phase1_smoke.rb
+Syntax OK
+
+exit=0

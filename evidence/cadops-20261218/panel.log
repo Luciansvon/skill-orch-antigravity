@@ -1,0 +1,5 @@
+C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops
+uv run --with playwright python tests/panel_smoke.py --browser C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+CADOPS_PANEL_SMOKE_OK single-row light Ribbon, dynamic guard height, and all 5 tabs at 760 and 980 px
+
+exit=0

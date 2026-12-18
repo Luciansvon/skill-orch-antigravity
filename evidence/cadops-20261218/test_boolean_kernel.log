@@ -1,0 +1,13 @@
+C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops
+ruby C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops\tests\test_boolean_kernel.rb --seed 4217
+Run options: --seed 4217
+
+# Running:
+
+...
+
+Finished in 20.518389s, 0.1462 runs/s, 0.8285 assertions/s.
+
+3 runs, 17 assertions, 0 failures, 0 errors, 0 skips
+
+exit=0

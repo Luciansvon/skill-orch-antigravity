@@ -1,0 +1,334 @@
+{
+  "small": {
+    "arguments": [
+      "--work",
+      "small"
+    ],
+    "result": {
+      "route": "swe-team",
+      "mode": "hemat",
+      "dispatch": false,
+      "max_calls": 0,
+      "reason": "direct"
+    }
+  },
+  "implement": {
+    "arguments": [
+      "--work",
+      "implement"
+    ],
+    "result": {
+      "route": "swe-team",
+      "mode": "hemat",
+      "execution": "plan only",
+      "max_calls": 1,
+      "remaining": 1,
+      "max_parallel": 1,
+      "paid_fallback": false,
+      "role": "implementation",
+      "prompt_file": "roles/implementer.md",
+      "section": "Code Modification",
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/hy4-flash-free",
+        "options": {
+          "variant": "t3:default"
+        }
+      }
+    },
+    "section_bytes": 1312
+  },
+  "independent_test": {
+    "arguments": [
+      "--work",
+      "implement",
+      "--independent",
+      "--used",
+      "1"
+    ],
+    "result": {
+      "route": "swe-team",
+      "mode": "hemat",
+      "execution": "plan only",
+      "max_calls": 2,
+      "remaining": 1,
+      "max_parallel": 1,
+      "paid_fallback": false,
+      "role": "test",
+      "prompt_file": "roles/test-writer.md",
+      "section": "Test Enhancement",
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/hy4-flash-free",
+        "options": {
+          "variant": "t3:default"
+        }
+      }
+    },
+    "section_bytes": 1570
+  },
+  "review": {
+    "arguments": [
+      "--work",
+      "review"
+    ],
+    "result": {
+      "route": "swe-team",
+      "mode": "hemat",
+      "execution": "plan only",
+      "max_calls": 1,
+      "remaining": 1,
+      "max_parallel": 1,
+      "paid_fallback": false,
+      "role": "review",
+      "prompt_file": "roles/reviewer.md",
+      "section": "Quality Review",
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/hy4-flash-free",
+        "options": {
+          "variant": "high"
+        }
+      }
+    },
+    "section_bytes": 889
+  },
+  "spent": {
+    "arguments": [
+      "--work",
+      "implement",
+      "--used",
+      "1"
+    ],
+    "result": {
+      "route": "swe-team",
+      "mode": "hemat",
+      "execution": "plan only",
+      "max_calls": 1,
+      "remaining": 0,
+      "max_parallel": 1,
+      "paid_fallback": false,
+      "dispatch": false,
+      "reason": "budget_used"
+    }
+  },
+  "quota": {
+    "arguments": [
+      "--free-unavailable",
+      "--used",
+      "1"
+    ],
+    "result": {
+      "route": "swe-team",
+      "mode": "hemat",
+      "execution": "plan only",
+      "max_calls": 1,
+      "remaining": 0,
+      "max_parallel": 1,
+      "paid_fallback": false,
+      "dispatch": false,
+      "reason": "free_unavailable"
+    }
+  },
+  "external": {
+    "arguments": [
+      "--external",
+      "ask"
+    ],
+    "result": {
+      "route": "confirm",
+      "dispatch": false
+    }
+  },
+  "document": {
+    "arguments": [
+      "--mode",
+      "full",
+      "--review-document",
+      "--segments",
+      "4"
+    ],
+    "result": {
+      "route": "document",
+      "mode": "full",
+      "agent": "teamwork_document",
+      "prompt_file": "roles/document.md",
+      "preflight": true,
+      "audit_on_claim": "teamwork_document_victory_auditor",
+      "execution": "plan only",
+      "paid_fallback": false,
+      "segment": [
+        4,
+        2,
+        1
+      ],
+      "sample": 2,
+      "synthesis": [
+        4,
+        1
+      ],
+      "final_sample": 4,
+      "segment_groups": 4,
+      "group_and_tree_calls": 38,
+      "excluded": [
+        "sentinel",
+        "dependency",
+        "document",
+        "ingestor",
+        "document-auditor",
+        "retries"
+      ]
+    }
+  },
+  "swarm": {
+    "arguments": [
+      "--mode",
+      "full",
+      "--entry",
+      "swarm",
+      "--size",
+      "medium"
+    ],
+    "result": {
+      "route": "swarm",
+      "mode": "full",
+      "agent": "teamwork_orchestrator",
+      "prompt_file": "roles/swarm.md",
+      "preflight": false,
+      "audit_on_claim": null,
+      "execution": "plan only",
+      "paid_fallback": false,
+      "lanes": 5,
+      "follower_calls": 15,
+      "updaters": 1,
+      "synthesizers": 1
+    }
+  },
+  "math": {
+    "arguments": [
+      "--mode",
+      "full",
+      "--entry",
+      "mathematics",
+      "--size",
+      "small"
+    ],
+    "result": {
+      "route": "mathematics",
+      "mode": "full",
+      "agent": "teamwork_pipeline",
+      "prompt_file": "roles/sentinel.md",
+      "preflight": false,
+      "audit_on_claim": "teamwork_victory_auditor",
+      "execution": "plan only",
+      "paid_fallback": false,
+      "profile": "small",
+      "max_loops": 2,
+      "loop_to": "referee",
+      "success": "\\boxed{Correct}",
+      "stages": [
+        {
+          "stage": "generate",
+          "depends_on": [],
+          "agent": "teamwork_orchestrator",
+          "size": "small"
+        },
+        {
+          "stage": "referee",
+          "depends_on": [
+            "generate"
+          ],
+          "agent": "teamwork_orchestrator",
+          "size": "minimal"
+        },
+        {
+          "stage": "improve",
+          "depends_on": [
+            "referee"
+          ],
+          "agent": "teamwork_orchestrator",
+          "size": "minimal"
+        },
+        {
+          "stage": "critic",
+          "depends_on": [
+            "improve"
+          ],
+          "agent": "teamwork_critic_orchestrator",
+          "size": "small"
+        },
+        {
+          "stage": "ref_check",
+          "depends_on": [
+            "improve"
+          ],
+          "agent": "teamwork_orchestrator",
+          "size": "minimal"
+        },
+        {
+          "stage": "verify",
+          "depends_on": [
+            "critic",
+            "ref_check"
+          ],
+          "agent": "teamwork_orchestrator",
+          "size": "small"
+        },
+        {
+          "stage": "revise",
+          "depends_on": [
+            "verify"
+          ],
+          "agent": "teamwork_orchestrator",
+          "size": "small"
+        }
+      ]
+    }
+  },
+  "swe": {
+    "arguments": [
+      "--mode",
+      "full",
+      "--review-kb",
+      "730"
+    ],
+    "result": {
+      "route": "swe-team",
+      "mode": "full",
+      "agent": "teamwork_orchestrator",
+      "prompt_file": "roles/swe-team.md",
+      "preflight": false,
+      "audit_on_claim": null,
+      "execution": "plan only",
+      "paid_fallback": false,
+      "reviewers": 2,
+      "challengers": 1
+    }
+  },
+  "critic": {
+    "arguments": [
+      "--mode",
+      "full",
+      "--entry",
+      "critic",
+      "--sections",
+      "4"
+    ],
+    "result": {
+      "route": "critic",
+      "mode": "full",
+      "agent": "teamwork_critic_orchestrator",
+      "prompt_file": "roles/critic.md",
+      "preflight": false,
+      "audit_on_claim": null,
+      "execution": "plan only",
+      "paid_fallback": false,
+      "section_verifiers": 4,
+      "holistic_verifiers": 1,
+      "updaters": 1
+    }
+  }
+}

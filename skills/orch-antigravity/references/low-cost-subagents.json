@@ -1,0 +1,668 @@
+{
+  "as_of": "2026-12-18",
+  "purpose": "Lookup only. Check availability, task scope, provider permission and current cost before use.",
+  "automatic_fallback": false,
+  "models": [
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/hy4-flash-free",
+        "options": {
+          "variant": "t3:default"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "t3:default",
+        "none",
+        "high"
+      ],
+      "review_options": {
+        "variant": "high"
+      },
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Implementasi rutin. Target bawaan proyek.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "t3:default",
+        "low",
+        "high",
+        "max"
+      ],
+      "review_options": {
+        "variant": "high"
+      },
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Patch kecil, tes, periksa diff.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/subq-savant-1.4-free",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "review_options": {
+        "variant": "high"
+      },
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Cari hubungan antarfile. Beta, kuota harian sendiri.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/muse-ember-1.1-free",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "review_options": {
+        "variant": "medium"
+      },
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Klasifikasi dan ringkasan. Tergantung wilayah.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/tidepool-alpha-free",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "review_options": {
+        "variant": "medium"
+      },
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Eksperimen pada input publik.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/mimo-v2.6-flash-free",
+        "options": {}
+      },
+      "reasoning_key": "variant",
+      "available_levels": [],
+      "review_options": {},
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Ringkas hasil tes publik.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/flint-v1.1-free",
+        "options": {}
+      },
+      "reasoning_key": "variant",
+      "available_levels": [],
+      "review_options": {},
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Ekstraksi terstruktur.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/big-pickle",
+        "options": {}
+      },
+      "reasoning_key": "variant",
+      "available_levels": [],
+      "review_options": {},
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Prototipe kecil.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/iceman-free",
+        "options": {}
+      },
+      "reasoning_key": "variant",
+      "available_levels": [],
+      "review_options": {},
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Triage laporan sintetis.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/nemotron-3.5-lightning-free",
+        "options": {}
+      },
+      "reasoning_key": "variant",
+      "available_levels": [],
+      "review_options": {},
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Pilah input publik.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "opencode/nemotron-3.5-super-vl-free",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "review_options": {
+        "variant": "medium"
+      },
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Tinjau screenshot publik.",
+      "source": "https://opencode.ai/docs/console/models/#free-models"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/z-ai/glm-5.3:free",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "review_options": {
+        "variant": "high"
+      },
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Audit kode. Pilih low secara eksplisit.",
+      "source": "https://openrouter.ai/z-ai/glm-5.3:free"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/google/gemma-4-31b-it:free",
+        "options": {
+          "variant": "none"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "none",
+        "thinking"
+      ],
+      "review_options": {
+        "variant": "thinking"
+      },
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Telaah spesifikasi dan gambar.",
+      "source": "https://openrouter.ai/google/gemma-4-31b-it:free"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/google/gemma-4-26b-a4b-it:free",
+        "options": {
+          "variant": "none"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "none",
+        "thinking"
+      ],
+      "review_options": {
+        "variant": "thinking"
+      },
+      "billing": "free_limited",
+      "usd_per_million_input_output": [
+        0,
+        0
+      ],
+      "use": "Ekstraksi dan pengecekan UI.",
+      "source": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free"
+    },
+    {
+      "target": {
+        "driverKind": "antigravity",
+        "providerInstanceId": "antigravity",
+        "model": "gemini-4-hydrogen",
+        "options": {
+          "thought_level": "medium"
+        }
+      },
+      "reasoning_key": "thought_level",
+      "available_levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "review_options": {
+        "thought_level": "high"
+      },
+      "billing": "plan_quota",
+      "usd_per_million_input_output": null,
+      "use": "Implementasi dan audit sesuai aturan proyek.",
+      "source": "https://antigravity.google/docs/plans/"
+    },
+    {
+      "target": {
+        "driverKind": "codex",
+        "providerInstanceId": "codex",
+        "model": "gpt-6-luna",
+        "options": {
+          "reasoningEffort": "low"
+        }
+      },
+      "reasoning_key": "reasoningEffort",
+      "available_levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "review_options": {
+        "reasoningEffort": "medium"
+      },
+      "billing": "plan_quota",
+      "usd_per_million_input_output": null,
+      "use": "Pemetaan repo dan tes. Gunakan Standard.",
+      "source": "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "alibaba-token-plan/qwen3.8-flash",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "none",
+        "low",
+        "medium",
+        "xhigh"
+      ],
+      "review_options": {
+        "variant": "medium"
+      },
+      "billing": "plan_quota",
+      "usd_per_million_input_output": null,
+      "use": "Ekstraksi dan perubahan terlokalisasi.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/token-plan-faq"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "alibaba-token-plan/deepseek-v4.1-flash",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "none",
+        "low",
+        "high",
+        "max"
+      ],
+      "review_options": {
+        "variant": "high"
+      },
+      "billing": "plan_quota",
+      "usd_per_million_input_output": null,
+      "use": "Implementasi disertai tes.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/token-plan-faq"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/openai/gpt-oss-20b",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "review_options": {
+        "variant": "medium"
+      },
+      "billing": "paid_api",
+      "usd_per_million_input_output": [
+        0.017,
+        0.085
+      ],
+      "use": "Klasifikasi dan ekstraksi.",
+      "source": "https://openrouter.ai/openai/gpt-oss-20b"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/qwen/qwen4-35b-a3b",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "none",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "review_options": {
+        "variant": "high"
+      },
+      "billing": "paid_api",
+      "usd_per_million_input_output": [
+        0.02,
+        0.15
+      ],
+      "use": "Triage dan fungsi kecil.",
+      "source": "https://openrouter.ai/qwen/qwen4-35b-a3b"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/amazon/nova-micro-v1",
+        "options": {}
+      },
+      "reasoning_key": "variant",
+      "available_levels": [],
+      "review_options": {},
+      "billing": "paid_api",
+      "usd_per_million_input_output": [
+        0.035,
+        0.14
+      ],
+      "use": "Transformasi teks.",
+      "source": "https://openrouter.ai/amazon/nova-micro-v1"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/minimax/minimax-m3.1-flash",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "review_options": {
+        "variant": "medium"
+      },
+      "billing": "paid_api",
+      "usd_per_million_input_output": [
+        0.075,
+        0.3
+      ],
+      "use": "Perbaikan lingkup kecil.",
+      "source": "https://openrouter.ai/minimax/minimax-m3.1-flash"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/deepseek/deepseek-v4.1-flash",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "none",
+        "low",
+        "high",
+        "max"
+      ],
+      "review_options": {
+        "variant": "high"
+      },
+      "billing": "paid_api",
+      "usd_per_million_input_output": [
+        0.05,
+        0.48
+      ],
+      "use": "Pembuatan tes dan diff.",
+      "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/google/gemini-2.5-flash-lite",
+        "options": {
+          "variant": "none"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "none",
+        "thinking"
+      ],
+      "review_options": {
+        "variant": "thinking"
+      },
+      "billing": "paid_api",
+      "usd_per_million_input_output": [
+        0.1,
+        0.4
+      ],
+      "use": "Klasifikasi dan ringkasan.",
+      "source": "https://openrouter.ai/google/gemini-2.5-flash-lite"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/anthropic/claude-haiku-5.5",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "review_options": {
+        "variant": "medium"
+      },
+      "billing": "paid_api",
+      "usd_per_million_input_output": [
+        0.1,
+        0.5
+      ],
+      "use": "Review terarah dan ekstraksi.",
+      "source": "https://openrouter.ai/anthropic/claude-haiku-5.5"
+    },
+    {
+      "target": {
+        "driverKind": "opencode",
+        "providerInstanceId": "opencode",
+        "model": "openrouter/openai/gpt-6-luna",
+        "options": {
+          "variant": "low"
+        }
+      },
+      "reasoning_key": "variant",
+      "available_levels": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "review_options": {
+        "variant": "medium"
+      },
+      "billing": "paid_api",
+      "usd_per_million_input_output": [
+        0.1,
+        0.5
+      ],
+      "use": "Pemeriksaan implementasi.",
+      "source": "https://openrouter.ai/openai/gpt-6-luna"
+    },
+    {
+      "target": {
+        "driverKind": "antigravity",
+        "providerInstanceId": "antigravity",
+        "model": "claude-sonnet-5-5",
+        "options": {
+          "thought_level": "low"
+        }
+      },
+      "reasoning_key": "thought_level",
+      "available_levels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "review_options": {
+        "thought_level": "medium"
+      },
+      "billing": "paid_exception",
+      "usd_per_million_input_output": null,
+      "use": "Opsi berbayar atas permintaan. Uji T3 medium berhasil.",
+      "source": "https://antigravity.google/docs/models/"
+    }
+  ]
+}

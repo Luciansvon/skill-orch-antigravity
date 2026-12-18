@@ -1,0 +1,473 @@
+{
+  "checked_at": "2026-12-18T00:14:29.700528+07:00",
+  "t3_drivers_enabled": [
+    "opencode",
+    "antigravity",
+    "codex"
+  ],
+  "opencode_version": "opencode v2.6.0",
+  "catalog": "opencode api model.list --param types=chat + opencode models",
+  "t3_note": "Only matches in the short T3 catalog have a t3 field. HY4 t3:default is from the earlier provider check and project settings.",
+  "live_inference_calls": 0,
+  "models": [
+    {
+      "driver": "opencode",
+      "model": "opencode/hy4-flash-free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "high"
+      ],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "low",
+        "high",
+        "max"
+      ],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": {
+        "key": "variant",
+        "values": [
+          "t3:default",
+          "low",
+          "high",
+          "max"
+        ],
+        "default": "t3:default"
+      }
+    },
+    {
+      "driver": "opencode",
+      "model": "opencode/subq-savant-1.4-free",
+      "enabled": true,
+      "status": "beta",
+      "tools": true,
+      "local_variants": [
+        "low",
+        "high",
+        "max"
+      ],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "opencode/muse-ember-1.1-free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "opencode/tidepool-alpha-free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "opencode/mimo-v2.6-flash-free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "opencode/flint-v1.1-free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "opencode/big-pickle",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "opencode/iceman-free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "opencode/nemotron-3.5-lightning-free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "opencode/nemotron-3.5-super-vl-free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/z-ai/glm-5.3:free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "low",
+        "high",
+        "max"
+      ],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/google/gemma-4-31b-it:free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "thinking"
+      ],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/google/gemma-4-26b-a4b-it:free",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "thinking"
+      ],
+      "catalog_usd_per_million": [
+        0,
+        0
+      ],
+      "t3": null
+    },
+    {
+      "driver": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "t3": {
+        "key": "thought_level",
+        "values": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "default": "high"
+      }
+    },
+    {
+      "driver": "codex",
+      "model": "gpt-6-luna",
+      "t3": {
+        "key": "reasoningEffort",
+        "values": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default": "medium"
+      }
+    },
+    {
+      "driver": "opencode",
+      "model": "alibaba-token-plan/qwen3.8-flash",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "low",
+        "medium",
+        "xhigh"
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "alibaba-token-plan/deepseek-v4.1-flash",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "low",
+        "high",
+        "max"
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/openai/gpt-oss-20b",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "catalog_usd_per_million": [
+        0.03,
+        0.13
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/qwen/qwen4-35b-a3b",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "catalog_usd_per_million": [
+        0.02,
+        0.15
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/amazon/nova-micro-v1",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [],
+      "catalog_usd_per_million": [
+        0.035,
+        0.14
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/minimax/minimax-m3.1-flash",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "catalog_usd_per_million": [
+        0.075,
+        0.3
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "low",
+        "high",
+        "max"
+      ],
+      "catalog_usd_per_million": [
+        0.05,
+        0.48
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/google/gemini-2.5-flash-lite",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "thinking"
+      ],
+      "catalog_usd_per_million": [
+        0.1,
+        0.4
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/anthropic/claude-haiku-5.5",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "catalog_usd_per_million": [
+        0.1,
+        0.5
+      ],
+      "t3": null
+    },
+    {
+      "driver": "opencode",
+      "model": "openrouter/openai/gpt-6-luna",
+      "enabled": true,
+      "status": "active",
+      "tools": true,
+      "local_variants": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "catalog_usd_per_million": [
+        0.1,
+        0.5
+      ],
+      "t3": null
+    },
+    {
+      "driver": "antigravity",
+      "model": "claude-sonnet-5-5",
+      "t3": {
+        "key": "thought_level",
+        "values": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": "medium"
+      }
+    }
+  ],
+  "checks": {
+    "distinct_targets": 27,
+    "recommendations_checked": 54,
+    "cost_categories": {
+      "free_limited": 14,
+      "plan_quota": 4,
+      "paid_api": 8,
+      "paid_exception": 1
+    },
+    "md_json_parity": true,
+    "references_sha256": {
+      "references/low-cost-subagents.json": "6735534da2b218b32c67ec7b7e42df6abd8a8fd4560a0cda764190d88cff388d",
+      "references/low-cost-subagents.md": "f31e11bc1da0813e1191c32968d125c8fcaba74db08a8aab20bfb412f74d0ad1"
+    }
+  }
+}

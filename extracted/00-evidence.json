@@ -1,0 +1,62 @@
+{
+  "binary": "C:\\Users\\shint\\AppData\\Local\\Programs\\antigravity\\resources\\bin\\language_server.exe",
+  "binary_sha256": "9120f81fc34ad378eabe75d378384c25397c9d8c1a58cc0de1538afad9e49489",
+  "binary_size": 230495896,
+  "app_version": "44.9.1",
+  "offsets": {
+    "identity_tmpl": [
+      76932319,
+      76933451
+    ],
+    "communication_style_tmpl": [
+      77304688,
+      77307131
+    ],
+    "skills_tmpl": 76862463,
+    "slash_commands_tmpl": 76660001,
+    "instruction_protection": 76851890,
+    "system_prompt_protection": 76852842,
+    "pipeline_sentinel": 78979732,
+    "pipeline_conductor": 79114458,
+    "swarm_orchestrator": 79232829,
+    "critic_orchestrator": 78425304,
+    "swe_light_dispatch_only": 81060777,
+    "document_review_group_orchestrator": 81685058,
+    "swe_team_orchestrator": 78241625,
+    "orchestrator_wrapper": 75273482,
+    "user_settings_orchestrator_model_field63": 79040700,
+    "user_settings_orchestrator_executor_model_field64": 79040782,
+    "orchestrator_model_roles_flag": 74838598
+  },
+  "snippets": {
+    "orchestrator_pure_desc": {
+      "offset": 76355368,
+      "window": "lConfig] %d custom gateway model(s) exceeded the maximum placeholder limit (%d); skipped to prevent Model enum collisionPure orchestrator. Dispatches tasks to specialists, monitors progress, and synthesizes results. Does not write code directly.[quota] model %s is low on quota (%s remaining) — check swarm{action:\"models\"} or switch models with swarm{action:\"model\"}.could not unmarshal `%s` into expected (Type == dynamic) type DynamicA"
+    },
+    "orchestrator_wrapper": {
+      "offset": 75273482,
+      "window": "%q started at %s ===\nsidecar with ID %q already exists%q is greater than or equal to %qerror parsing version segment: %w<ORCHESTRATOR>\n%s\n</ORCHESTRATOR>path is ignored by .gitignore: %vinvalid value for %v field %v: %v%s contains irreversible value %qtextDocument/prepareCallHierarchytextDocument/semanticTokens/rangeend textDocument/onTypeFormattingcall textDocument/rangeFormattingRSS is unavailable on this systemcould not identify defa"
+    },
+    "model_alias_1": {
+      "offset": 74765608,
+      "window": "er_idprompt_cache_keep_alivefailed to compute tokenAGY_LLM_GATEWAY_CA_CERTchat-gemini-3.1-pro-lowAndroid (no OS keyring)gemini-pro-orchestratorgemini-flash-worker-agystreamAgentStateUpdatesgetVoiceTrajectoryDebugdeleteVoiceTrajectoriescreateSandboxWebPreviewrunVersionControlActionrenewTriggerCredentialssetPluginDefaultAccountlistPluginInstallationssyncPluginInstallationsencoding %s request: %wlistAgentRemoteSessionsinvalid around_time: "
+    },
+    "model_alias_2": {
+      "offset": 74765631,
+      "window": "alivefailed to compute tokenAGY_LLM_GATEWAY_CA_CERTchat-gemini-3.1-pro-lowAndroid (no OS keyring)gemini-pro-orchestratorgemini-flash-worker-agystreamAgentStateUpdatesgetVoiceTrajectoryDebugdeleteVoiceTrajectoriescreateSandboxWebPreviewrunVersionControlActionrenewTriggerCredentialssetPluginDefaultAccountlistPluginInstallationssyncPluginInstallationsencoding %s request: %wlistAgentRemoteSessionsinvalid around_time: %w%s returned no termin"
+    },
+    "flag_model_selection": {
+      "offset": 75333532,
+      "window": "_id is requirednative memory store not initializedno-cache, no-store, must-revalidatedbtrajectory-step-cache-ttl-secondsenable-orchestrator-model-selectionfailed to lstat daemon directory %sFailed to delete discovery file: %vFailed to close platform client: %vfailed to unmarshal saved proto: %sunsigned integer overflow on token coroswitch of a goroutine to itselfpersistentalloc: align is too large/memory/classes/heap/released:bytesgreyo"
+    },
+    "flag_model_roles": {
+      "offset": 74838598,
+      "window": "Setting GOMAXPROCS to %dset up metadata providerset up workspace managerfile:///google/src/cloud[LS] Received Stream: %sorchestrator-model-rolesload voice context filesWrote discovery file: %sinit conversation searchrun post-auth migrationsWebSocket read error: %vapplication/connect+jsonpath escapes from parent%AppData% is not definedtracecheckstackownershipwaiting for cgo callbackhash of unhashable type : result of Go function coro: go"
+    }
+  },
+  "rea_evidence": {
+    "app_asar_analysis": "ev_8d9913a10763df509cde10fb552c03dd7f70671fae0385df9b0a5238117362c3",
+    "parent_binary_evidence": "ev_44880e77acc1d776c1367203165bb58a2334471a95e3f6f1e5e6f72405d7eef0",
+    "note": "app.asar tidak memuat prompt orchestrator; prompt berada di language_server.exe"
+  }
+}

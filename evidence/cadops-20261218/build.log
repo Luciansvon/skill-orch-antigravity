@@ -1,0 +1,7 @@
+C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops
+python scripts/build_rbz.py
+    Finished `release` profile [optimized] target(s) in 0.12s
+Verified 47 RBZ members, CRC and source bytes: C:\Users\shint\AppData\Local\Temp\cadcheck-af6fa133\plugins\cadops\dist\CadOps-Studio-0.3.0-windows-x64.rbz
+SHA-256 52b16ecce0f24832232b928caf85cbb288e6d1de6f64ddf93e01f71a8c936ff0
+
+exit=0

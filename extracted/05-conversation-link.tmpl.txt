@@ -1,0 +1,6 @@
+# Sumber: language_server.exe (Antigravity 44.9.1), offset byte 76699375
+# template system_prompts/conversation_link / LINT.IfChange(conversation_link)
+# ======================================================================
+{{- /* LINT.IfChange(conversation_link) */}}
+- Link conversations using `[<label>](conversation://<conversation-id>)`.
+{{- /* LINT.ThenChange(//depot/google3/third_party/jetski/cli/render/conversation_links.go:conversation_link) */}}
